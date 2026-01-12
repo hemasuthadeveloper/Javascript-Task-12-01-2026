@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Form Tasks</title>
+<style>
+ body { font-family: Arial; margin: 20px; }
+  h1 { font-size: 22px; margin-top: 30px; }
+  input, textarea, button, select { margin: 5px 0; padding: 6px; }
+  table, th, td { border: 1px solid #333; border-collapse: collapse; padding: 6px; }
+  .dashboard { display: flex; margin-top: 10px; }
+  .header { background: #333; color: white; padding: 10px; }
+  .sidebar { width: 150px; background: #eee; padding: 10px; }
+  .content { flex: 1; padding: 10px; }
+  .card { background: #f4f4f4; padding: 15px; width: 200px; }
+  .error { color: red; }
+  input, select, button {
+    padding: 6px;
+    margin: 5px 0;
+  }
+  
+
+  table {
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  th, td {
+    border: 1px solid black;
+    padding: 6px;
+  }
+
+  .hidden {
+    display: none;
+  }
+  /* task 35 */
+  #notify{ padding:10px; background:#eee; }
+  .dashboard{
+  display:flex;
+}
+.sidebar{ width:150px; background:#ccc; }
+.content{ flex:1; background:#eee; }
+.box{
+  display:flex;
+}
+.left,.right{
+  width:50%;
+  padding:10px;
+}
+
+@media(max-width:600px){
+  .box{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<h1>1.Create a registration form and display submitted data in a summary section.</h1>
+<input id="rname" placeholder="Name"><br><br>
+<input id="remail" placeholder="Email"><br><br>
+<button onclick="register()">Submit</button>
+<p id="summary"></p><hr>
+
+<!-- 2 -->
+<h1>2.Create a login form and show a welcome message after successful validation.</h1>
+<input id="user" placeholder="Username"><br><br>
+<input id="pass" type="password" placeholder="Password"><br><br>
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p><hr>
+
+<!-- 3 -->
+<h1>3.Disable the submit button until all required fields are filled.</h1>
+<input id="f1" oninput="checkFields()">
+<input id="f2" oninput="checkFields()">
+<button id="btn" disabled>Submit</button><hr>
+
+<!-- 4 -->
+<h1>4.Show inline error messages for invalid form inputs.</h1>
+<input id="email">
+<span id="err" class="error"></span>
+<button onclick="validate()">Submit</button><hr>
+
+<!-- 5 -->
+<h1>5.Create a form and clear all fields after successful submission.</h1>
+<form id="clearForm">
+  <input required>
+  <input required>
+  <button>Submit</button>
+</form><hr>
+
+<!-- 6 -->
+<h1>6.Display total number of form submissions on the page.</h1>
+<form id="countForm">
+  <input required>
+  <button>Submit</button>
+</form>
+<p>Total Submissions: <span id="count">0</span></p><hr>
+
+<!-- 7 -->
+<h1>7.Create a contact form and show a success message without page reload.</h1>
+<form id="contactForm">
+  <input required>
+  <textarea required></textarea>
+  <button>Send</button>
+</form>
+<p id="contactMsg"></p><hr>
+
+<!-- 8 -->
+<h1>8.Highlight required fields in a form using CSS.</h1>
+<input required placeholder="Required field">
+<input required placeholder="Required field"><hr>
+
+<!-- 9 -->
+<h1>9.Create a profile form and preview entered data live.</h1>
+<input oninput="preview.innerText=this.value" placeholder="Enter name">
+<p>Preview: <span id="preview"></span></p><hr>
+
+<!-- 10 -->
+<h1>10.Create a password confirmation check in a form.</h1>
+<input id="p1" type="password" placeholder="Password">
+<input id="p2" type="password" placeholder="Confirm Password">
+<button onclick="checkPassword()">Submit</button>
+<p id="passMsg"></p>
+
+<hr>
+<!-- 11 -->
+<h1>11. Show Form Data in Table</h1>
+<input id="tname" placeholder="Name">
+<input id="temail" placeholder="Email">
+<button onclick="addRow()">Submit</button>
+
+<table>
+  <tr><th>Name</th><th>Email</th></tr>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<!-- 12 -->
+<h1>12. Dashboard Layout</h1>
+<div class="header">Dashboard Header</div>
+<div class="dashboard">
+  <div class="sidebar">Sidebar</div>
+  <div class="content">Content Area</div>
+</div>
+
+<!-- 13 -->
+<h1>13. Date & Time in Header</h1>
+<div class="header" id="dateTime"></div>
+
+<!-- 14 & 15 -->
+<h1>14 & 15. Settings Form with localStorage</h1>
+<input id="theme" placeholder="Theme">
+<button onclick="saveSettings()">Save</button>
+<p id="savedMsg"></p>
+
+<!-- 16 -->
+<h1>16. Feedback Average Rating</h1>
+<input type="number" id="rating" min="1" max="5">
+<button onclick="addRating()">Add</button>
+<p>Average Rating: <span id="avg">0</span></p>
+
+<!-- 17 -->
+<h1>17. Character Count</h1>
+<textarea id="feedback" oninput="countChars()"></textarea>
+<p>Characters: <span id="charCount">0</span></p>
+
+<!-- 18 -->
+<h1>18. Disable Submit on Validation Fail</h1>
+<input id="valInput" oninput="validateForm()">
+<button id="valBtn" disabled>Submit</button>
+
+<!-- 19 -->
+<h1>19. Radio Button Selection</h1>
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+<button onclick="showGender()">Show</button>
+<p id="genderResult"></p>
+
+<!-- 20 -->
+<h1>20. Dashboard User Card</h1>
+<div class="card">
+  <h3>Total Users</h3>
+  <p>150</p>
+</div>
+<!-- 21 -->
+<h1>21. Show Different Messages Based on Input</h1>
+<input type="number" id="age">
+<button onclick="checkAge()">Check</button>
+<p id="ageMsg"></p>
+
+<!-- 22 -->
+<h1>22. Search Box to Filter Items</h1>
+<input type="text" id="search" placeholder="Search..." onkeyup="filterItems()">
+<ul id="list">
+  <li>Dashboard</li>
+  <li>Users</li>
+  <li>Settings</li>
+</ul>
+
+<!-- 23 -->
+<h1>23. Show Loading Message While Submitting</h1>
+<button onclick="showLoading()">Submit</button>
+<p id="loadingMsg"></p>
+
+<!-- 24 -->
+<h1>24. Reset Form Fields</h1>
+<form>
+  <input type="text" placeholder="Name">
+  <button type="reset">Reset</button>
+</form>
+
+<!-- 25 -->
+<h1>25. Dropdown Selection</h1>
+<select onchange="showValue(this.value)">
+  <option value="">Select</option>
+  <option>India</option>
+  <option>USA</option>
+</select>
+<p id="dropdownValue"></p>
+
+<!-- 26 -->
+<h1>26. Multi-Step Form</h1>
+<div id="step1">
+  <input type="text" id="stepName" placeholder="Name">
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<div id="step2" class="hidden">
+  <input type="email" id="stepEmail" placeholder="Email">
+  <button onclick="prevStep()">Back</button>
+  <button onclick="submitMultiForm()">Submit</button>
+</div>
+<p id="multiMsg"></p>
+
+<h1>27. Validate Each Step Before Next</h1>
+<p>Validation applied in Task 26 (name & email required)</p>
+
+<h1>28. Add Table Rows Dynamically</h1>
+<input type="text" id="productInput" placeholder="Product Name">
+<button onclick="addProduct()">Add</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="productTable"></tbody>
+</table>
+
+<h1>29. Edit a Table Row Data Using Form Inputs</h1>
+
+<input type="text" id="nameInput" placeholder="Enter Name">
+<input type="email" id="emailInput" placeholder="Enter Email">
+<button onclick="addOrUpdate()">Add / Update</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<!-- ================= TASK 30 ================= -->
+<h1>30. Delete a Table Row with Confirmation</h1>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Action</th>
+  </tr>
+  <tr>
+    <td>Hema</td>
+    <td><button onclick="deleteRow(this)">Delete</button></td>
+  </tr>
+  <tr>
+    <td>Sutha</td>
+    <td><button onclick="deleteRow(this)">Delete</button></td>
+  </tr>
+</table>
+ <!-- SIDEBAR -->
+  <div class="sidebar">
+    <p>Dashboard Menu</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- 31 -->
+  <h1>31. Dashboard Filter</h1>
+<input type="text" id="filterInput" placeholder="Search name" onkeyup="filterData()">
+
+<ul id="userList">
+  <li>Alice</li>
+  <li>Bob</li>
+  <li>Charlie</li>
+</ul>
+
+   <h1>32. Total Records Count</h1>
+<ul id="records">
+  <li>User 1</li>
+  <li>User 2</li>
+</ul>
+<p>Total Records: <span id="total"></span></p>
+
+
+    <!-- ================= 33 & 34 ================= -->
+<h1>33. Auto Save Form</h1>
+<input id="autoName" placeholder="Name" oninput="saveData()">
+
+<h1>34. Restore Saved Data</h1>
+<input id="restoreName" placeholder="Name">
+
+
+
+  <h1>35. Notification Area</h1>
+<div id="notify"></div>
+
+
+<h1>36. Success & Error Notifications</h1>
+<button onclick="success()">Success</button>
+<button onclick="errorMsg()">Error</button>
+<p id="msg"></p>
+
+
+
+    <!-- 37 -->
+   <h1>37. Conditional Fields</h1>
+<select onchange="toggle(this.value)">
+  <option value="">Select</option>
+  <option value="student">Student</option>
+  <option value="employee">Employee</option>
+</select>
+
+<input id="student" placeholder="Student ID" style="display:none">
+<input id="employee" placeholder="Employee ID" style="display:none">
+
+    <!-- 38 -->
+  <h1>38. Disable Action</h1>
+<input id="checkInput" oninput="check()">
+<button id="dashBtn" disabled>Action</button>
+
+    <!-- TABLE USED FOR 31 & 32 -->
+    <section>
+      <h1>Dashboard Table</h1>
+      <button onclick="addRow()">Add Record</button>
+
+      <table id="dashTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+</div>
+
+
+<h1>39. Responsive Dashboard</h1>
+<div class="dashboard">
+  <div class="sidebar">Sidebar</div>
+  <div class="content">Content</div>
+</div>
+<hr>
+
+<h1>40. Mobile Responsive Layout</h1>
+<div class="box">
+  <div class="left">Left</div>
+  <div class="right">Right</div>
+</div>
+<hr>
+
+<!-- ================= 41 ================= -->
+<h1>41. Highlight Active Menu Item</h1>
+<ul id="menu">
+  <li onclick="setActive(this)">Dashboard</li>
+  <li onclick="setActive(this)">Users</li>
+  <li onclick="setActive(this)">Settings</li>
+</ul>
+
+<style>
+#menu li {
+  list-style: none;
+  padding: 8px;
+  cursor: pointer;
+}
+#menu .active {
+  background: #333;
+  color: white;
+}
+</style>
+
+<hr>
+
+<!-- ================= 42 ================= -->
+<h1>42. Logout & Clear Stored Data</h1>
+<button onclick="logout()">Logout</button>
+<p id="logoutMsg"></p>
+
+<hr>
+
+<!-- ================= 43 ================= -->
+<h1>43. Last Login Time</h1>
+<p>Last Login: <span id="lastLogin"></span></p>
+
+<hr>
+
+<!-- ================= 44 ================= -->
+<h1>44. Update Profile</h1>
+<input id="profileName" placeholder="Enter Name">
+<button onclick="updateProfile()">Update</button>
+<p>Profile Name: <span id="profileDisplay"></span></p>
+
+<hr>
+
+<!-- ================= 45 ================= -->
+<h1>45. Dashboard Widget</h1>
+<p>Counter: <span id="widgetValue">0</span></p>
+<button onclick="updateWidget()">Update Widget</button>
+
+<hr>
+
+<!-- ================= 46 ================= -->
+<h1>46. Prevent Duplicate Entries</h1>
+<input id="uniqueInput" placeholder="Enter Unique Name">
+<button onclick="addUnique()">Add</button>
+<ul id="uniqueList"></ul>
+
+<hr>
+
+<!-- ================= 47 ================= -->
+<h1>47. Dashboard Summary</h1>
+<p>Total Users: <span id="userTotal">0</span></p>
+<button onclick="addUser()">Add User</button>
+
+<hr>
+
+<!-- ================= 48 ================= -->
+<h1>48. Reset Confirmation</h1>
+<button onclick="resetDashboard()">Reset Dashboard</button>
+
+<hr>
+
+<!-- ================= 49 ================= -->
+<h1>49. Form Submission History</h1>
+<input id="historyInput" placeholder="Enter Data">
+<button onclick="saveHistory()">Submit</button>
+<ul id="historyList"></ul>
+
+<hr>
+
+<!-- ================= 50 ================= -->
+<h1>50. Simple Admin Dashboard</h1>
+
+<input id="adminInput" placeholder="Enter User">
+<button onclick="addAdminUser()">Add</button>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>User</th>
+    </tr>
+  </thead>
+  <tbody id="adminTable"></tbody>
+</table>
+
+<p>Total Admin Users: <span id="adminCount">0</span></p>
+
+
+
+
+
+<!-- ////////////////////// -->
+<script>
+function register(){
+  summary.innerHTML = "Name: " + rname.value + "<br>Email: " + remail.value;
+}
+
+function login(){
+  loginMsg.innerText =
+    (user.value==="admin" && pass.value==="123")
+    ? "Welcome Admin!"
+    : "Invalid Login";
+}
+
+function checkFields(){
+  btn.disabled = !(f1.value && f2.value);
+}
+
+function validate(){
+  err.innerText = email.value==="" ? "Email required" : "";
+}
+
+clearForm.onsubmit = e => {
+  e.preventDefault();
+  clearForm.reset();
+};
+
+let c = 0;
+countForm.onsubmit = e => {
+  e.preventDefault();
+  count.innerText = ++c;
+};
+
+contactForm.onsubmit = e => {
+  e.preventDefault();
+  contactMsg.innerText = "Message sent successfully!";
+};
+
+function checkPassword(){
+  passMsg.innerText =
+    p1.value === p2.value ? "Password Matched" : "Password Not Matched";
+}
+// 11
+function addRow() {
+  tableBody.innerHTML += `<tr><td>${tname.value}</td><td>${temail.value}</td></tr>`;
+}
+
+// 13
+setInterval(() => {
+  dateTime.innerText = new Date().toLocaleString();
+}, 1000);
+
+// 14
+function saveSettings() {
+  localStorage.setItem("theme", theme.value);
+  savedMsg.innerText = "Settings Saved";
+}
+
+// 15
+theme.value = localStorage.getItem("theme") || "";
+
+// 16
+let total = 0, count = 0;
+function addRating() {
+  total += Number(rating.value);
+  count++;
+  avg.innerText = (total / count).toFixed(1);
+}
+
+// 17
+function countChars() {
+  charCount.innerText = feedback.value.length;
+}
+
+// 18
+function validateForm() {
+  valBtn.disabled = valInput.value === "";
+}
+
+// 19
+function showGender() {
+  const g = document.querySelector('input[name="gender"]:checked');
+  genderResult.innerText = g ? g.value : "No selection";
+}
+// 21
+function checkAge() {
+  ageMsg.innerText = age.value >= 18 ? "Eligible" : "Not Eligible";
+}
+
+// 22
+function filterItems() {
+  let value = search.value.toLowerCase();
+  document.querySelectorAll("#list li").forEach(item => {
+    item.style.display = item.innerText.toLowerCase().includes(value) ? "" : "none";
+  });
+}
+
+// 23
+function showLoading() {
+  loadingMsg.innerText = "Submitting...";
+  setTimeout(() => loadingMsg.innerText = "Submitted Successfully!", 2000);
+}
+
+// 25
+function showValue(val) {
+  dropdownValue.innerText = val;
+}
+
+// 26 & 27
+let editingRow = null;
+
+// ADD or UPDATE product
+function addProduct() {
+  const product = productInput.value.trim();
+
+  if (product === "") {
+    alert("Enter product name");
+    return;
+  }
+
+  // EDIT MODE
+  if (editingRow) {
+    editingRow.cells[0].innerText = product;
+    editingRow = null;
+  }
+  // ADD MODE
+  else {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${product}</td>
+      <td>
+        <button onclick="editProduct(this)">Edit</button>
+        <button onclick="deleteProduct(this)">Delete</button>
+      </td>
+    `;
+    productTable.appendChild(row);
+  }
+
+  productInput.value = "";
+}
+
+// 29. EDIT TABLE ROW
+function editProduct(button) {
+  editingRow = button.parentElement.parentElement;
+  productInput.value = editingRow.cells[0].innerText;
+}
+
+// 30. DELETE TABLE ROW WITH CONFIRMATION
+function deleteProduct(button) {
+  if (confirm("Are you sure you want to delete this row?")) {
+    button.parentElement.parentElement.remove();
+  }
+}
+let editRow = null;
+// task 31
+
+function filterData(){
+  let value = filterInput.value.toLowerCase();
+  document.querySelectorAll("#userList li").forEach(item=>{
+    item.style.display = item.innerText.toLowerCase().includes(value) ? "" : "none";
+  });
+}
+// task 32
+total.innerText = document.querySelectorAll("#records li").length;
+// task 33
+function saveData(){
+  localStorage.setItem("name", autoName.value);
+}
+// task 34
+restoreName.value = localStorage.getItem("name") || "";
+
+// task 36
+function success(){
+  msg.innerText = "Success!";
+  msg.style.color = "green";
+}
+function errorMsg(){
+  msg.innerText = "Error!";
+  msg.style.color = "red";
+}
+// task 37
+function toggle(val){
+  student.style.display = val==="student"?"block":"none";
+  employee.style.display = val==="employee"?"block":"none";
+}
+// task 38
+function check(){
+  dashBtn.disabled = checkInput.value === "";
+}
+/* ================= 41 ================= */
+function setActive(item){
+  document.querySelectorAll("#menu li").forEach(li => li.classList.remove("active"));
+  item.classList.add("active");
+}
+
+/* ================= 42 ================= */
+function logout(){
+  localStorage.clear();
+  logoutMsg.innerText = "Logged out successfully!";
+}
+
+/* ================= 43 ================= */
+let now = new Date().toLocaleString();
+localStorage.setItem("lastLogin", now);
+lastLogin.innerText = localStorage.getItem("lastLogin");
+
+/* ================= 44 ================= */
+function updateProfile(){
+  profileDisplay.innerText = profileName.value;
+}
+
+/* ================= 45 ================= */
+let widgetCount = 0;
+function updateWidget(){
+  widgetValue.innerText = ++widgetCount;
+}
+
+/* ================= 46 ================= */
+function addUnique(){
+  let value = uniqueInput.value.trim();
+  let exists = [...uniqueList.children].some(li => li.innerText === value);
+
+  if(value === "" || exists){
+    alert("Duplicate or empty entry!");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.innerText = value;
+  uniqueList.appendChild(li);
+  uniqueInput.value = "";
+}
+
+/* ================= 47 ================= */
+let users = 0;
+function addUser(){
+  userTotal.innerText = ++users;
+}
+
+/* ================= 48 ================= */
+function resetDashboard(){
+  if(confirm("Are you sure you want to reset?")){
+    location.reload();
+  }
+}
+
+/* ================= 49 ================= */
+function saveHistory(){
+  let li = document.createElement("li");
+  li.innerText = historyInput.value;
+  historyList.appendChild(li);
+  historyInput.value = "";
+}
+
+/* ================= 50 ================= */
+let adminUsers = 0;
+function addAdminUser(){
+  if(adminInput.value === "") return;
+
+  adminTable.innerHTML += `<tr><td>${adminInput.value}</td></tr>`;
+  adminInput.value = "";
+  adminCount.innerText = ++adminUsers;
+}
+
+</script>
+
+</body>
+</html>
